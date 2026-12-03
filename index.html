@@ -3,20 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XDesk</title>
+<title>XDesk · Acesso remoto para Windows</title>
+<meta name="description" content="XDesk: ajuda remota sem complicação. Digite o número do outro computador e conecte. Grátis na Microsoft Store para Windows 10 e 11.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;color:#0f172a;background:#f1f5f9;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.logo img{width:32px;height:32px}
+.links{display:flex;align-items:center;gap:20px;font-size:15px;color:#475569;flex-wrap:wrap}
+.links a:hover{color:#1d4ed8}
+.navbtn{background:#2563eb;color:#fff !important;border-radius:10px;padding:10px 18px;font-weight:700}
+.hero{text-align:center;padding:50px 0 40px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:99px;padding:7px 14px;font-size:13px;color:#334155;margin-bottom:24px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+h1{font-size:clamp(40px,8vw,72px);letter-spacing:-2px;line-height:1.02;margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#3b82f6,#1d4ed8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.4vw,20px);color:#64748b;margin-bottom:34px}
+.dl{display:inline-flex;align-items:center;gap:18px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-radius:18px;padding:20px 36px 20px 24px;box-shadow:0 24px 50px -16px rgba(37,99,235,.65),0 0 0 6px rgba(59,130,246,.15);text-align:left;max-width:100%}
+.dl:hover{filter:brightness(1.07)}
+.dl .sq{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:28px;flex:none}
+.dl small{display:block;font-size:14px;color:#dbeafe;font-weight:500}
+.dl b{font-size:clamp(22px,4vw,28px);font-weight:800;letter-spacing:-.4px}
+.checks{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:15px;color:#334155}
+.checks span:before{content:"✓ ";color:#16a34a;font-weight:800}
+.demo{background:#fff;border:1px solid #e2e8f0;border-radius:20px;max-width:560px;margin:50px auto 0;padding:20px;box-shadow:0 30px 60px -30px rgba(15,23,42,.3);text-align:left}
+.lbl{font-size:12px;letter-spacing:1.5px;color:#64748b;margin-bottom:10px}
+.inp{display:flex;gap:12px}
+.field{flex:1;min-width:0;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 16px;font-size:clamp(16px,4vw,20px);font-weight:700;letter-spacing:3px;font-family:Consolas,monospace;color:#1e3a8a;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;background:#2563eb;color:#fff;border-radius:12px;padding:12px 20px;font-weight:600}
+.cap{font-size:13px;color:#94a3b8;margin-top:10px;text-align:center}
+.tiles{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:minmax(200px,auto);gap:18px;margin:70px 0}
+.t{background:#fff;border-radius:18px;padding:26px;border:1px solid #e2e8f0;position:relative;overflow:hidden}
+.t h3{font-size:21px;margin-bottom:8px}.t p{color:#64748b;font-size:15px}
+.t.big{grid-row:span 2;padding-bottom:0}.t.big img{display:block;width:100%;margin-top:20px;border-radius:12px 12px 0 0;box-shadow:0 10px 40px rgba(15,23,42,.18)}
+.t.blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0}.t.blue p{color:#dbeafe}
+.t .em{font-size:36px;margin-bottom:12px}
+h2{font-size:clamp(28px,5vw,40px);letter-spacing:-1px;text-align:center;margin-bottom:30px}
+.tbl{overflow-x:auto}
+table{width:100%;background:#fff;border-radius:18px;border-collapse:separate;border-spacing:0;border:1px solid #e2e8f0;overflow:hidden;font-size:16px}
+th,td{padding:16px 22px;text-align:left;border-bottom:1px solid #f1f5f9}
+th{font-size:15px;color:#64748b;font-weight:600}th.hl{color:#1d4ed8}
+td:not(:first-child),th:not(:first-child){text-align:center;width:28%}
+td.y{color:#16a34a;font-weight:700}td.n{color:#cbd5e1}
+tr:last-child td{border:0}
+.price{font-size:28px;font-weight:800;white-space:nowrap}.price small{font-size:14px;color:#64748b;font-weight:500}
+.lim{margin:50px 0;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:30px}
+.lim h3{font-size:22px;margin-bottom:6px}.lim p{color:#64748b}
+.final{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);border-radius:24px;padding:56px 24px;text-align:center;color:#fff;margin:0 0 60px}
+.final h2{color:#fff;margin-bottom:10px}.final p{color:#bfdbfe;font-size:18px;margin-bottom:30px}
+.final .dl{background:#fff;color:#1d4ed8;box-shadow:0 24px 50px -16px rgba(0,0,0,.5)}.final .dl small{color:#64748b}.final .dl .sq{background:#eff6ff}
+footer{padding:26px 0 40px;color:#64748b;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e2e8f0}
+footer .fl{display:flex;gap:20px;flex-wrap:wrap}footer a:hover{color:#1d4ed8}
+@media (max-width:760px){.price{font-size:20px}th,td{padding:14px 12px}.tiles{grid-template-columns:1fr}.t.big{grid-row:auto}.inp{flex-direction:column}.btn{justify-content:center}}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="icone.svg" alt="">XDesk</a><nav><a href="index-en.html">English</a></nav></div></header>
-<main class="wrap">
-<h1>XDesk</h1>
-<p>Acesso remoto para Windows 10 e 11, disponível na Microsoft Store.</p>
-<ul>
-<li><a href="privacidade.html">Política de Privacidade</a></li>
-<li><a href="termos.html">Termos de Uso</a></li>
-</ul>
-<p>Contato e suporte: <a href="mailto:kodego@hotmail.com">kodego@hotmail.com</a></p>
-</main>
+<div class="wrap">
+<nav>
+  <a class="logo" href="./"><img src="icone.svg" alt="">XDesk</a>
+  <div class="links"><a href="#recursos">Recursos</a><a href="#preco">Preço</a><a href="mailto:kodego@hotmail.com">Suporte</a><a href="index-en.html">English</a><a class="navbtn" href="https://apps.microsoft.com/detail/9PC32JK3BKDN">⬇ Baixar grátis</a></div>
+</nav>
+<section class="hero">
+  <span class="pill"><i></i>Disponível na Microsoft Store</span>
+  <h1>Ajuda remota,<br><em>sem complicação.</em></h1>
+  <p class="lead">Digite o número do outro computador. É só isso.</p>
+  <a class="dl" href="https://apps.microsoft.com/detail/9PC32JK3BKDN"><span class="sq">⬇</span><span><small>Grátis na Microsoft Store</small><b>Baixar o XDesk</b></span></a>
+  <div class="checks"><span>Windows 10 e 11</span><span>Grátis para instalar</span><span>7 dias de teste</span></div>
+  <div class="demo"><div class="lbl">NÚMERO DO OUTRO PC</div><div class="inp"><div class="field">157 402 883</div><span class="btn">Conectar</span></div></div>
+  <p class="cap">Depois de instalar, é só isso para conectar.</p>
+</section>
+<div class="tiles" id="recursos">
+  <div class="t big"><h3>Tudo em uma tela</h3><p>Seus computadores, quem está online e o tipo de conexão de cada um.</p><img src="app.png" alt="Janela do XDesk com a lista de computadores"></div>
+  <div class="t blue"><div class="em">🔒</div><h3>Seguro</h3><p>Conexão criptografada de ponta a ponta e confirmação do outro lado.</p></div>
+  <div class="t"><div class="em">⚡</div><h3>Rápido</h3><p>Conexão direta sempre que possível.</p></div>
+  <div class="t"><div class="em">📋</div><h3>Ctrl+C, Ctrl+V</h3><p>Texto, imagem e arquivos entre os dois computadores.</p></div>
+  <div class="t"><div class="em">🛡</div><h3>Até no login</h3><p>Tela de bloqueio, Ctrl+Alt+Del e janelas de administrador.</p></div>
+</div>
+<h2 id="preco">Grátis para receber. Assine para acessar.</h2>
+<div class="tbl"><table>
+  <tr><th></th><th>Grátis</th><th class="hl">Assinatura</th></tr>
+  <tr><td>Receber conexões</td><td class="y">✓</td><td class="y">✓</td></tr>
+  <tr><td>Senha temporária e senha fixa</td><td class="y">✓</td><td class="y">✓</td></tr>
+  <tr><td>Histórico de acessos</td><td class="y">✓</td><td class="y">✓</td></tr>
+  <tr><td>Acessar outros computadores</td><td class="n">—</td><td class="y">✓</td></tr>
+  <tr><td>Copiar e colar arquivos</td><td class="n">—</td><td class="y">✓</td></tr>
+  <tr><td></td><td class="price">R$ 0</td><td class="price">R$ 30<small>/mês</small></td></tr>
+</table></div>
+<div class="lim"><h3>Vagas limitadas</h3><p>Nesta fase, o XDesk aceita no máximo 1.000 assinaturas. Quando lotar, abre uma lista de espera. A primeira assinatura tem 7 dias grátis, e você pode cancelar quando quiser pela sua conta Microsoft.</p></div>
+<section class="final">
+  <h2>Pronto para ajudar alguém?</h2>
+  <p>Instale grátis pela Microsoft Store e conecte em segundos.</p>
+  <a class="dl" href="https://apps.microsoft.com/detail/9PC32JK3BKDN"><span class="sq">⬇</span><span><small>Grátis na Microsoft Store</small><b>Baixar o XDesk</b></span></a>
+</section>
+<footer><span>© 2026 XDesk · Desenvolvido por Kodego · Feito no Brasil</span><span class="fl"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a><a href="mailto:kodego@hotmail.com">Suporte</a></span></footer>
+</div>
 </body>
 </html>
